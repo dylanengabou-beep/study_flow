@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/devoir.dart';
 
 /// Couleurs de StudyFlow, reprises du prototype Figma.
 class AppColors {
@@ -15,4 +16,16 @@ class AppColors {
   static const Color prioriteHaute = Color(0xFFE5484D);
   static const Color prioriteMoyenne = Color(0xFFF59E0B);
   static const Color prioriteBasse = Color(0xFF16A34A);
+
+  /// Retourne la couleur qui correspond à une priorité.
+  static Color pourPriorite(Priorite priorite) {
+    switch (priorite) {
+      case Priorite.haute:
+        return prioriteHaute;
+      case Priorite.moyenne:
+        return prioriteMoyenne;
+      case Priorite.basse:
+        return prioriteBasse;
+    }
+  }
 }
