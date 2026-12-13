@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/devoir.dart';
+import '../screens/detail_devoir_screen.dart';
 import '../services/database_service.dart';
 import '../utils/app_colors.dart';
 import '../utils/formatage.dart';
@@ -31,7 +32,14 @@ class CarteDevoir extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
+          // Par défaut, toucher la carte ouvre le détail du devoir
+          onTap: onTap ??
+              () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailDevoirScreen(devoirId: devoir.id!),
+                    ),
+                  ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
