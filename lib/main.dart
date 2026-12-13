@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/main_screen.dart';
 import 'services/database_service.dart';
 import 'utils/app_theme.dart';
 
@@ -9,6 +10,7 @@ Future<void> main() async {
   runApp(const StudyFlowApp());
 }
 
+/// Widget racine de l'application.
 class StudyFlowApp extends StatelessWidget {
   const StudyFlowApp({super.key});
 
@@ -16,17 +18,9 @@ class StudyFlowApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'StudyFlow',
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false, // retire la bannière « DEBUG »
       theme: AppTheme.clair,
-      home: Scaffold(
-        // Test temporaire : affiche le nombre de données lues dans la BD
-        body: Center(
-          child: Text(
-            '${DatabaseService.getCours().length} cours · '
-            '${DatabaseService.getDevoirs().length} devoirs',
-          ),
-        ),
-      ),
+      home: const MainScreen(), // écran principal avec la barre de navigation
     );
   }
 }
