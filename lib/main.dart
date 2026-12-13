@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'screens/main_screen.dart';
 import 'services/database_service.dart';
@@ -22,6 +23,10 @@ class StudyFlowApp extends StatelessWidget {
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false, // retire la bannière « DEBUG »
       theme: AppTheme.clair,
+      // Langue de l'application : français (calendrier, horloge, boutons système)
+      locale: const Locale('fr'),
+      supportedLocales: const [Locale('fr')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: const MainScreen(), // écran principal avec la barre de navigation
     );
   }
