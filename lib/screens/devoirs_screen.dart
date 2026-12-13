@@ -4,6 +4,7 @@ import '../services/database_service.dart';
 import '../utils/app_colors.dart';
 import '../utils/formatage.dart';
 import '../widgets/carte_devoir.dart';
+import 'recherche_screen.dart';
 
 /// Les 4 filtres en haut de l'écran.
 enum FiltreDevoirs { tous, aVenir, enRetard, termines }
@@ -137,9 +138,10 @@ class _DevoirsScreenState extends State<DevoirsScreen> {
           ),
           child: IconButton(
             icon: const Icon(Icons.search, color: AppColors.texte),
-            onPressed: () {
-              // Sera relié à l'écran Recherche dans un prochain commit
-            },
+                        onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const RechercheScreen()),
+            ),
           ),
         ),
       ],
