@@ -76,6 +76,13 @@ class DatabaseService {
     return devoirs;
   }
 
+  /// Retourne un devoir selon son id (ou null s'il n'existe plus).
+  static Devoir? getDevoirParId(int id) {
+    final donnees = _boiteDevoirs.get(id);
+    if (donnees == null) return null;
+    return Devoir.fromMap(Map<String, dynamic>.from(donnees)).copyWith(id: id);
+  }
+
   static Future<int> ajouterDevoir(Devoir devoir) async {
     return await _boiteDevoirs.add(devoir.toMap());
   }
