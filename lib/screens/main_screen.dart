@@ -3,6 +3,7 @@ import '../widgets/barre_navigation.dart';
 import 'accueil_screen.dart';
 import 'agenda_screen.dart';
 import 'devoirs_screen.dart';
+import 'formulaire_devoir_screen.dart';
 import 'profil_screen.dart';
 
 /// Écran principal : affiche l'onglet choisi et la barre de navigation.
@@ -24,6 +25,14 @@ class _MainScreenState extends State<MainScreen> {
     ProfilScreen(),
   ];
 
+  /// Ouvre le formulaire « Nouveau devoir » par-dessus l'écran actuel.
+  void _ouvrirFormulaire() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const FormulaireDevoirScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,9 +43,7 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: BarreNavigation(
         indexActif: _indexActif,
         onChanger: (index) => setState(() => _indexActif = index),
-        onAjouter: () {
-          // Sera relié au formulaire « Nouveau devoir » dans un prochain commit
-        },
+        onAjouter: _ouvrirFormulaire,
       ),
     );
   }
