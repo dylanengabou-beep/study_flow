@@ -56,6 +56,10 @@ class Devoir {
   /// (utile pour le filtre « En retard »).
   bool get estEnRetard => !estTermine && echeance.isBefore(DateTime.now());
 
+  /// Vrai si l'échéance arrive dans moins de 48 h (et que le devoir n'est pas terminé).
+  bool get estBientot =>
+      !estTermine && !estEnRetard && echeance.difference(DateTime.now()).inHours < 48;
+
   Devoir copyWith({
     int? id,
     String? titre,

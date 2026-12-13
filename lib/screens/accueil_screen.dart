@@ -9,6 +9,7 @@ import '../widgets/carte_devoir.dart';
 import '../widgets/carte_statistique.dart';
 import 'detail_cours_screen.dart';
 import 'mes_cours_screen.dart';
+import 'notifications_screen.dart';
 
 /// Écran Accueil : salutation, progression, statistiques, cours et devoirs à venir.
 class AccueilScreen extends StatelessWidget {
@@ -34,11 +35,12 @@ class AccueilScreen extends StatelessWidget {
             .length;
         final enRetard = devoirs.where((d) => d.estEnRetard).length;
         final aFaireBientot = devoirs.where((d) => !d.estTermine).take(3).toList();
+        final nbAlertes = devoirs.where((d) => d.estEnRetard || d.estBientot).length;
 
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           children: [
-            _entete(),
+            _entete(context, nbAlertes),
             const SizedBox(height: 20),
             _carteProgression(termines, total),
             const SizedBox(height: 16),
@@ -131,7 +133,7 @@ class AccueilScreen extends StatelessWidget {
   }
 
   /// Avatar, date du jour, « Bonjour, [prénom] » et cloche des notifications.
-  Widget _entete() {
+  Widget _entete(BuildContext context, int nbAlertes) {
     return Row(
       children: [
         Avatar(initiales: ParametresService.initiales),
@@ -161,10 +163,16 @@ class AccueilScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
           ),
           child: IconButton(
-            icon: const Icon(Icons.notifications_none, color: AppColors.texte),
-            onPressed: () {
-              // Sera relié à l'écran Notifications dans un prochain commit
-            },
+            // Badge rouge avec le nombre d'alertes (caché s'il n'y en a aucune)
+            icon: Badge(
+              isLabelVisible: nbAlertes > 0,
+              label: Text('$nbAlertes'),
+              child: const Icon(Icons.notifications_none, color: AppColors.texte),
+            ),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const NotificationsScreen()),
+            ),
           ),
         ),
       ],
