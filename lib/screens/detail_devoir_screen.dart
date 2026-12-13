@@ -361,13 +361,17 @@ class DetailDevoirScreen extends StatelessWidget {
                   titre,
                   style: const TextStyle(fontSize: 12, color: AppColors.texteSecondaire),
                 ),
-                Text(
-                  valeur,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.texte,
+                // Réduit un peu le texte s'il est trop long, au lieu de le couper
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    valeur,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.texte,
+                    ),
                   ),
                 ),
               ],

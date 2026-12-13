@@ -154,31 +154,32 @@ class _RechercheScreenState extends State<RechercheScreen> {
   /// Résultat de type « cours » : ouvre le détail du cours.
   Widget _ligneCours(BuildContext context, Cours cours) {
     final couleur = Color(cours.couleur);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      // Material (et non Container) pour que l'effet de clic reste visible
+      child: Material(
+        clipBehavior: Clip.antiAlias,
         color: AppColors.carte,
         borderRadius: BorderRadius.circular(16),
-      ),
-      child: ListTile(
-        leading: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: couleur.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(12),
+        child: ListTile(
+          leading: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: couleur.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(Icons.menu_book_outlined, color: couleur),
           ),
-          child: Icon(Icons.menu_book_outlined, color: couleur),
-        ),
-        title: Text(cours.nom, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text(
-          cours.professeur.isEmpty ? cours.code : '${cours.code} · ${cours.professeur}',
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => DetailCoursScreen(coursId: cours.id!)),
+          title: Text(cours.nom, style: const TextStyle(fontWeight: FontWeight.w600)),
+          subtitle: Text(
+            cours.professeur.isEmpty ? cours.code : '${cours.code} · ${cours.professeur}',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => DetailCoursScreen(coursId: cours.id!)),
+          ),
         ),
       ),
     );
