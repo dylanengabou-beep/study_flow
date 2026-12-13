@@ -3,6 +3,7 @@ import '../models/cours.dart';
 import '../models/devoir.dart';
 import '../services/database_service.dart';
 import '../utils/app_colors.dart';
+import 'detail_cours_screen.dart';
 import 'formulaire_cours_screen.dart';
 
 /// Écran « Mes cours » : liste des cours avec la progression des devoirs.
@@ -75,9 +76,12 @@ class MesCoursScreen extends StatelessWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () {
-          // Sera relié à l'écran Détail du cours dans le prochain commit
-        },
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailCoursScreen(coursId: cours.id!),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(

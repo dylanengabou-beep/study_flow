@@ -6,6 +6,7 @@ import '../widgets/carte_cours.dart';
 import '../widgets/carte_devoir.dart';
 import '../widgets/carte_statistique.dart';
 import 'mes_cours_screen.dart';
+import 'detail_cours_screen.dart';
 
 /// Écran Accueil : salutation, progression, statistiques, cours et devoirs à venir.
 class AccueilScreen extends StatelessWidget {
