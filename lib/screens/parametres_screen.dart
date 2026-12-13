@@ -120,12 +120,10 @@ class ParametresScreen extends StatelessWidget {
 
   /// Carte blanche arrondie qui regroupe plusieurs lignes.
   Widget _groupe(List<Widget> lignes) {
-    return Container(
-      clipBehavior: Clip.antiAlias, // pour que l'effet de clic respecte les coins arrondis
-      decoration: BoxDecoration(
-        color: AppColors.carte,
-        borderRadius: BorderRadius.circular(18),
-      ),
+    return Material(
+      clipBehavior: Clip.antiAlias,
+      color: AppColors.carte,
+      borderRadius: BorderRadius.circular(18),
       child: Column(children: lignes),
     );
   }

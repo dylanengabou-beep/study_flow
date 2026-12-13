@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../models/devoir.dart';
 import '../services/database_service.dart';
+import '../services/parametres_service.dart';
 import '../utils/app_colors.dart';
 
 /// Formulaire pour AJOUTER un devoir (devoir == null)
@@ -50,7 +51,7 @@ class _FormulaireDevoirScreenState extends State<FormulaireDevoirScreen> {
         : const TimeOfDay(hour: 23, minute: 59);
 
     _priorite = devoir?.priorite ?? Priorite.moyenne;
-    _rappel = devoir?.rappel ?? false;
+    _rappel = devoir?.rappel ?? ParametresService.rappelsParDefaut;
   }
 
   @override
@@ -235,11 +236,10 @@ class _FormulaireDevoirScreenState extends State<FormulaireDevoirScreen> {
 
             // ----- Rappel -----
             const SizedBox(height: 18),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.carte,
-                borderRadius: BorderRadius.circular(14),
-              ),
+            Material(
+              color: AppColors.carte,
+              borderRadius: BorderRadius.circular(14),
+              clipBehavior: Clip.antiAlias,
               child: SwitchListTile(
                 value: _rappel,
                 onChanged: (valeur) => setState(() => _rappel = valeur),
