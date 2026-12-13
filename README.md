@@ -19,6 +19,10 @@ Projet final du cours **Développement d'applications**, 2e année, Techniques d
 |:---:|:---:|:---:|:---:|
 | ![Détail d'un devoir](docs/captures/04-detail-devoir.png) | ![Formulaire devoir](docs/captures/03-formulaire-devoir.png) | ![Mes cours](docs/captures/05-mes-cours.png) | ![Détail d'un cours](docs/captures/07-detail-cours.png) |
 
+| Recherche | Notifications | Formulaire cours | Paramètres |
+|:---:|:---:|:---:|:---:|
+| ![Recherche](docs/captures/11-recherche.png) | ![Notifications](docs/captures/12-notifications.png) | ![Formulaire cours](docs/captures/06-formulaire-cours.png) | ![Paramètres](docs/captures/10-parametres.png) |
+
 ## Fonctionnalités
 
 **Devoirs**
@@ -33,13 +37,19 @@ Projet final du cours **Développement d'applications**, 2e année, Techniques d
 - Voir la progression et les devoirs de chaque cours
 - Supprimer un cours supprime aussi ses devoirs
 
+**Recherche et notifications**
+- Chercher dans les devoirs et les cours ; les résultats changent à chaque lettre tapée
+- Filtrer les résultats : tout, devoirs ou cours
+- Voir les devoirs en retard et ceux à remettre dans les 48 prochaines heures
+- Badge rouge sur la cloche de l'Accueil avec le nombre d'alertes
+
 **Suivi et préférences**
 - Progression globale et statistiques sur l'Accueil
 - Agenda par semaine avec les échéances de chaque jour
 - Profil modifiable et option de rappel activée par défaut ou non
 - Réinitialisation des données
 
-## Les 10 interfaces
+## Les 12 interfaces
 
 | Interface | Fichier dans `lib/screens/` |
 |---|---|
@@ -53,6 +63,8 @@ Projet final du cours **Développement d'applications**, 2e année, Techniques d
 | Agenda | `agenda_screen.dart` |
 | Profil | `profil_screen.dart` |
 | Paramètres | `parametres_screen.dart` |
+| Recherche | `recherche_screen.dart` |
+| Notifications | `notifications_screen.dart` |
 
 `main_screen.dart` contient la barre de navigation qui relie les quatre onglets.
 
@@ -73,7 +85,7 @@ lib/
 ├── models/        Cours et Devoir (conversion vers et depuis la base)
 ├── services/      DatabaseService (cours, devoirs) et ParametresService (préférences)
 ├── screens/       Les écrans de l'application
-├── widgets/       Composants réutilisables (cartes, avatar, barre de navigation)
+├── widgets/       Composants réutilisables (cartes, avatar, filtres, barre de navigation)
 └── utils/         Couleurs, thème et formatage des dates
 ```
 
@@ -116,6 +128,6 @@ L'application est testée sur **Windows 11**. La mise en page a aussi été vér
 
 ## Limites et améliorations possibles
 
-- L'option de rappel est enregistrée, mais aucune notification n'est encore envoyée.
-- Les boutons Recherche (Mes devoirs) et Notifications (Accueil) sont présents, mais leurs écrans restent à faire.
+- Les alertes s'affichent dans l'application seulement : aucune notification n'est envoyée par Windows ou par le téléphone.
+- L'application n'a pas encore été testée sur un appareil Android.
 - Le mode sombre et la synchronisation en ligne pourraient être ajoutés.
