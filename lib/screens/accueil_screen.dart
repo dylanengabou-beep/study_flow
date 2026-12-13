@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
 import '../services/database_service.dart';
+import '../services/parametres_service.dart';
 import '../utils/app_colors.dart';
 import '../utils/formatage.dart';
+import '../widgets/avatar.dart';
 import '../widgets/carte_cours.dart';
 import '../widgets/carte_devoir.dart';
 import '../widgets/carte_statistique.dart';
-import 'mes_cours_screen.dart';
 import 'detail_cours_screen.dart';
+import 'mes_cours_screen.dart';
 
 /// Écran Accueil : salutation, progression, statistiques, cours et devoirs à venir.
 class AccueilScreen extends StatelessWidget {
   const AccueilScreen({super.key});
 
-  static const String _prenom = 'Dylane';
-
   @override
   Widget build(BuildContext context) {
-    // ListenableBuilder redessine l'écran dès que la BD change
-    // (ex. quand on coche un devoir).
+    // Se redessine si la BD change OU si le profil change (nom)
     return ListenableBuilder(
-      listenable: DatabaseService.changements,
+      listenable: Listenable.merge([
+        DatabaseService.changements,
+        ParametresService.changements,
+      ]),
       builder: (context, child) {
         final devoirs = DatabaseService.getDevoirs();
         final cours = DatabaseService.getCours();
@@ -71,7 +73,7 @@ class AccueilScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-                        // Titre « Mes cours » + lien « Tout voir » (comme dans le prototype)
+            // Titre « Mes cours » + lien « Tout voir » (comme dans le prototype)
             Row(
               children: [
                 Expanded(child: _titreSection('Mes cours')),
@@ -99,7 +101,7 @@ class AccueilScreen extends StatelessWidget {
                   final faits = devoirsDuCours.where((d) => d.estTermine).length;
                   final progression =
                       devoirsDuCours.isEmpty ? 0.0 : faits / devoirsDuCours.length;
-                                    return CarteCours(
+                  return CarteCours(
                     cours: unCours,
                     progression: progression,
                     onTap: () => Navigator.push(
@@ -128,23 +130,11 @@ class AccueilScreen extends StatelessWidget {
     );
   }
 
-  /// Avatar, date du jour, « Bonjour, Dylane » et cloche des notifications.
+  /// Avatar, date du jour, « Bonjour, [prénom] » et cloche des notifications.
   Widget _entete() {
     return Row(
       children: [
-        Container(
-          width: 48,
-          height: 48,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(colors: [Color(0xFFFF7A59), Color(0xFF7C5CFF)]),
-          ),
-          child: const Text(
-            'DN',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-          ),
-        ),
+        Avatar(initiales: ParametresService.initiales),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -154,9 +144,9 @@ class AccueilScreen extends StatelessWidget {
                 Formatage.dateLongue(DateTime.now()),
                 style: const TextStyle(fontSize: 13, color: AppColors.texteSecondaire),
               ),
-              const Text(
-                'Bonjour, $_prenom 👋',
-                style: TextStyle(
+              Text(
+                'Bonjour, ${ParametresService.prenom} 👋',
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: AppColors.texte,

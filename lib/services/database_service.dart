@@ -109,6 +109,13 @@ class DatabaseService {
         _boiteDevoirs.listenable(),
       ]);
 
+  /// Efface tous les cours et devoirs, puis remet les données d'exemple.
+  static Future<void> reinitialiser() async {
+    await _boiteDevoirs.clear();
+    await _boiteCours.clear();
+    await _ajouterDonneesDeDepart();
+  }
+
   // ==================== DONNÉES DE DÉPART ====================
 
   static Future<void> _ajouterDonneesDeDepart() async {
