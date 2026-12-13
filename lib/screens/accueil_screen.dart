@@ -5,6 +5,7 @@ import '../utils/formatage.dart';
 import '../widgets/carte_cours.dart';
 import '../widgets/carte_devoir.dart';
 import '../widgets/carte_statistique.dart';
+import 'mes_cours_screen.dart';
 
 /// Écran Accueil : salutation, progression, statistiques, cours et devoirs à venir.
 class AccueilScreen extends StatelessWidget {
@@ -69,7 +70,19 @@ class AccueilScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            _titreSection('Mes cours'),
+                        // Titre « Mes cours » + lien « Tout voir » (comme dans le prototype)
+            Row(
+              children: [
+                Expanded(child: _titreSection('Mes cours')),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const MesCoursScreen()),
+                  ),
+                  child: const Text('Tout voir'),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             // Liste horizontale des cours
             SizedBox(
