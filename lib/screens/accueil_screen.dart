@@ -99,7 +99,16 @@ class AccueilScreen extends StatelessWidget {
                   final faits = devoirsDuCours.where((d) => d.estTermine).length;
                   final progression =
                       devoirsDuCours.isEmpty ? 0.0 : faits / devoirsDuCours.length;
-                  return CarteCours(cours: unCours, progression: progression);
+                                    return CarteCours(
+                    cours: unCours,
+                    progression: progression,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DetailCoursScreen(coursId: unCours.id!),
+                      ),
+                    ),
+                  );
                 },
               ),
             ),
