@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import '../models/cours.dart';
 import '../models/devoir.dart';
@@ -86,6 +87,20 @@ class DatabaseService {
   static Future<void> supprimerDevoir(int id) async {
     await _boiteDevoirs.delete(id);
   }
+
+  /// Coche ou décoche un devoir (terminé / pas terminé).
+  static Future<void> basculerTermine(Devoir devoir) async {
+    await modifierDevoir(devoir.copyWith(estTermine: !devoir.estTermine));
+  }
+
+  // ==================== ÉCOUTE DES CHANGEMENTS ====================
+
+  /// Prévient les écrans dès qu'un cours ou un devoir est ajouté, modifié ou supprimé.
+  /// Les écrans se redessinent alors tout seuls.
+  static Listenable get changements => Listenable.merge([
+        _boiteCours.listenable(),
+        _boiteDevoirs.listenable(),
+      ]);
 
   // ==================== DONNÉES DE DÉPART ====================
 
